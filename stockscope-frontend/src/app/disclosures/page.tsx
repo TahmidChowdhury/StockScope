@@ -2,6 +2,7 @@
 
 import AnimatedSelect from '@/components/ui/AnimatedSelect'
 import AnimatedAccordion from '@/components/ui/AnimatedAccordion'
+import DisclosureHelp from '@/components/DisclosureHelp'
 import DisclosureRecord from '@/components/DisclosureRecord'
 
 import { Suspense } from 'react'
@@ -92,7 +93,7 @@ function DisclosureWorkspace() {
 
     <section className="surface overflow-hidden" aria-labelledby="activity-title">
       <div className="border-b border-white/[0.07] p-4 sm:p-6">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 id="activity-title" className="font-semibold">Transaction feed</h2><p className="text-xs text-slate-400">{summary && `${summary.total.toLocaleString()} records · `}Newest reported availability first</p></div>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div className="flex flex-wrap items-center gap-x-4"><h2 id="activity-title" className="font-semibold">Transaction feed</h2><DisclosureHelp /></div><p className="text-xs text-slate-400">{summary && `${summary.total.toLocaleString()} records · `}Newest reported availability first</p></div>
         <form key={params.get('q') || ''} onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); navigate({ q: String(form.get('q') || '').trim() }) }} className="flex items-end gap-2">
           <label className="min-w-0 flex-1 text-xs text-slate-400">Search disclosures
             <input name="q" defaultValue={params.get('q') || ''} maxLength={120} placeholder="Member, owner, ticker…" className="field-input" />

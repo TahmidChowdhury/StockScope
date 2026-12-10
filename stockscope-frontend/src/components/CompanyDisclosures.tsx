@@ -7,6 +7,7 @@ import { ArrowUpRight, Landmark, RefreshCw } from 'lucide-react'
 import { tradingRequest, type DisclosureResearch } from '@/lib/trading'
 
 import ResearchPanel from './ResearchPanel'
+import DisclosureHelp from '@/components/DisclosureHelp'
 import DisclosureRecord from './DisclosureRecord'
 
 const API_UPDATE_MESSAGE = 'This disclosure list is temporarily unavailable. Try again later.'
@@ -94,6 +95,7 @@ export default function CompanyDisclosures({ symbol, enabled = true }: { symbol:
         </div>
       ) : records.length > 0 ? (
         <>
+          <div className="px-5 sm:px-6"><DisclosureHelp /></div>
           <ul className="divide-y divide-white/[0.06] border-y border-white/[0.07]">
             {records.map(record => <li key={record.disclosure_id}><DisclosureRecord record={record} showSymbol={false} /></li>)}
           </ul>

@@ -236,7 +236,7 @@ def test_workspace_migration_keeps_deployed_research_version(workspace):
     _, repo, _, _ = workspace
     with repo.engine.connect() as connection:
         assert connection.scalar(text('select version_num from alembic_version')) == '20261015_02'
-        assert connection.scalar(text('select version_num from workspace_schema_version')) == '20261030_03'
+        assert connection.scalar(text('select version_num from workspace_schema_version')) == '20261210_04'
 
 
 def test_batch_list_add_is_atomic_and_preserves_pins(workspace):

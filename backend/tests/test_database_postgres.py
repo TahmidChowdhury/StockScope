@@ -57,7 +57,7 @@ def test_postgres_rls_and_anonymous_privileges(repository):
             END $$"""))
         rows = connection.execute(text("SELECT relname, relrowsecurity FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relkind = 'r'")).all()
         flags = dict(rows)
-        for table in list(Base.metadata.tables) + ["alembic_version"]:
+        for table in list(Base.metadata.tables) + ["alembic_version", "workspace_schema_version"]:
             assert flags[table], f"RLS not enabled on {table}"
             for role in ("anon", "authenticated"):
                 assert not connection.scalar(text("SELECT has_table_privilege(:role, :table, 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER')"), {"role": role, "table": table})
